@@ -1,0 +1,92 @@
+﻿@{
+    ViewBag.Title = "Contact";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+<h1>Contact Me</h1>
+<hr />
+
+<p>
+    You can contact me through my email directly, <a class="Lnk Lnk-Nrm" href="mailto:joshwkearney@outlook.com">joshwkearney@outlook.com</a>, or use the form below.
+</p>
+<br />
+
+<div>
+    <div class="container u-full-width">
+        <input type="text" id="subject-textbox" placeholder="Subject" class="five columns" />
+        <input type="text" id="from-textbox" placeholder="From (Email)" class="five columns u-max-full-width" />
+        <textarea type="text" id="body-textbox" placeholder="Your Message" class="twelve columns u-max-full-width" TextMode="MultiLine"></textarea>
+    </div>
+
+    <span id="error-subject" class="red"></span><br />
+    <span id="error-email" class="red"></span><br />
+    <span id="error-message" class="red"></span><br />
+
+    <br />
+
+    <input type="submit" id="submit-button" disabled="false" value="Contact Me" class="Btn bg-orange" />
+</div>
+
+@section foot {
+    <script>
+        function validate() {
+            var disable = false;
+
+            if (!($("#from-textbox").val().match(/^\w+(\.\w+)*@@\w+\.(\w\.)*\w+$/))) {
+                $("#error-email").text("That is not a valid email address");
+                disable = true;
+            } else {
+                $("#error-email").text("");
+            }
+
+            if ($("#subject-textbox").val().match(/^\s*$/)) {
+                disable = true;
+                $("#error-subject").text("The subject can't be blank");
+            } else {
+                $("#error-subject").text("");
+            }
+
+            if ($("#body-textbox").val().match(/^\s*$/)) {
+                disable = true;
+                $("#error-message").text("The message can't be blank");
+            } else {
+                $("#error-message").text("");
+            }
+
+            $("#submit-button").attr("disabled", disable);
+        }
+
+        $("#from-textbox").keyup(function () {
+            validate();
+        });
+
+        $("#body-textbox").keyup(function () {
+            validate();
+        });
+
+        $("#subject-textbox").keyup(function () {
+            validate();
+        });
+
+        validate();
+
+        $("#subject-textbox").placeholder();
+        $("#from-textbox").placeholder();
+        $("#body-textbox").placeholder();
+
+        $("#submit-button").click(function () {
+            $.ajax({
+                type: "POST",
+                url: "/contact/submit",
+                data: {
+                    "from": $("#from-textbox").val(),
+                    "subject": $("#subject-textbox").val(),
+                    "message": $("#body-textbox").val()
+                },
+                success: function (data) {
+                    window.location = "/contact/thank-you";
+                },
+            });
+        });
+    </script>
+}

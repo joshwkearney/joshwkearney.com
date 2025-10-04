@@ -1,0 +1,32 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Visual Studio files
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+.vs/
+
+# Large panorama files (exceed GitHub's 100MB limit)
+# Note: These files contain the actual panorama content but are too large for GitHub
+# Consider using Git LFS or hosting these files separately
+wwwroot/panoramas/*.7z
+wwwroot/panoramas/*_files/
+wwwroot/panoramas/*_thumbnail.jpg
+wwwroot/panoramas/*.xml
+
+# Publish directories
+publish/

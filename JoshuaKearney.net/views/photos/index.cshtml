@@ -1,0 +1,166 @@
+﻿@model JoshuaKearney.Website.Models.Photos.CollageModel
+
+@{
+    ViewBag.Title = "Photos";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+@section head {
+    <link href="~/common/css/photoswipe/photoswipe.css" rel="stylesheet" />
+    <link href="~/common/css/photoswipe/default-skin.css" rel="stylesheet" />
+}
+
+<h1>Photos</h1>
+<hr />
+
+<p>
+    Recently I realized that I had a bunch of cool photos laying around, most of which came from my Lumia 950. The picture
+    quality from it is stunning, so I had to make a page for photos. I also like running minecraft with TME shaders, so there
+    might be some stitched screenshots thrown in here too. Click for higher quality.
+</p>
+<hr />
+
+<div class="collage">
+    @{ 
+        int counter = 0;
+        foreach (var photo in this.Model.Photos) {
+            <img src="@photo.Thumbnail.Source.ToString(JoshuaKearney.FileSystem.PathSeparator.ForwardSlash, true)" 
+                 fullSrc="@photo.Source.ToString(JoshuaKearney.FileSystem.PathSeparator.ForwardSlash, true)"
+                 width="@photo.Thumbnail.Width.ToString()" 
+                 height="@photo.Thumbnail.Height.ToString()" 
+                 index='@counter' 
+                 fullWidth='@photo.Width' 
+                 fullHeight='@photo.Height' />
+
+            counter++;
+        }
+    }
+</div>
+
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <!-- Background of PhotoSwipe.
+            It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+        <!-- Container that holds slides.
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo http://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section foot {
+    <script src="/common/js/photoswipe/photoswipe.js"></script>
+    <script src="/common/js/photoswipe/photoswipe-ui-default.js"></script>
+    <script src="/common/js/jquery.collageplus.es5.min.js"></script>
+    <script src="/common/js/jquery.collageplus.captions.es5.min.js"></script>
+    <script>
+        $('.collage').removeWhitespace().collagePlus({
+            'effect': 'default',
+            'allowPartialLastRow': true,
+            'fadeSpeed': "fast",
+        });
+
+        // Fix collageplus resizing
+        function collage() {
+            $('.collage').collagePlus(
+                {
+                    'fadeSpeed': 2000,
+                    'targetHeight': 300,
+                }
+            );
+        
+        };
+
+        var resizeTimer = null;
+        $(window).bind('resize', function () {
+            // hide all the images until we resize them
+            // set the element you are scaling i.e. the first child nodes of ```.Collage``` to opacity 0
+            $('.collage .Image_Wrapper').css("opacity", 0);
+            // set a timer to re-apply the plugin
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(collage, 200);
+        });
+
+        // Initialize photoswipe
+        var pswpElement = $('.pswp')[0];
+
+        // build items array
+        var items = [];
+
+        $(".collage").children().each(function () {
+            items.push({
+                src: $(this).attr("fullSrc"),
+                w: parseInt($(this).attr("fullWidth")),
+                h: parseInt($(this).attr("fullHeight"))
+            });
+        });
+
+        // define options (if needed)
+        var options = {
+            closeEl: true,
+            captionEl: true,
+            fullscreenEl: true,
+            zoomEl: true,
+            shareEl: true,
+            counterEl: true,
+            arrowEl: true,
+            preloaderEl: true
+            // optionName: 'option value'
+            // for example:
+        };
+
+        function openPhotoSwipe(i) {
+            options.index = i;
+
+            var gallery = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, options);
+            gallery.init();
+        }
+
+        $(".collage img").click(function () {
+            openPhotoSwipe(parseInt($(this).attr("index")));
+        });
+    </script>
+}

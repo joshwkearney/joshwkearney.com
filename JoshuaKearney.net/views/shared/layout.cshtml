@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>@ViewData["Title"] - JoshuaKearney.net</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="~/common/css/normalize.min.css" rel="stylesheet" />
+    <link href="~/common/css/skeleton.min.css" rel="stylesheet" />
+    <link href="~/common/css/colors.min.css" rel="stylesheet" />
+    <link href="~/common/css/site.min.css" rel="stylesheet" />
+    <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css" />
+
+    @RenderSection("head", required: false)
+</head>
+<body>
+    @* The top header of the site *@
+    <div id="header">
+        <div class="ribbon"></div>
+        <div class="center gray">
+            <a href="/" class="menu-item"><span>Home</span></a>
+            <a href="/projects/" class="menu-item"><span>Projects</span></a>
+            <a href="/photos/" class="menu-item"><span>Photos</span></a>
+            <a href="/links/" class="menu-item"><span>Links</span></a>
+            <a href="/contact/" class="menu-item"><span>Contact</span></a>
+            <a href="http://paypal.me/joshwkearney/" class="menu-item"><span>Donate</span></a>
+        </div>
+    </div>
+
+    @* The container for all page content *@
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+    <script>
+        if (!window.jQuery) { document.write('<script src="/common/js/jquery.es5.min.js"><\/script>'); }
+    </script>
+    <script src="~/common/js/jquery.placeholder.es5.min.js"></script>
+    <script src="~/common/js/jquery.remove-whitespace.es5.min.js"></script>
+    <script src="~/common/js/jquery.animate-val.es5.min.js"></script>
+    <script src="~/common/js/jquery.elastic.es5.min.js"></script>
+    <script src="~/common/js/page-setup.es5.min.js"></script>
+
+    @RenderSection("foot", required: false);
+</body>
+</html>

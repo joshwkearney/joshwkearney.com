@@ -1,0 +1,10 @@
+﻿@model JoshuaKearney.Website.Models.Model<string>
+
+@{
+    ViewBag.Title = "Post";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+<div class="post-holder">
+    @Html.Raw(Model.Data)
+</div>

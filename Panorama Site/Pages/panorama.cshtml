@@ -1,0 +1,35 @@
+﻿@page
+@{
+    ViewData["Title"] = "JoshuaKearney.net - Home";
+}
+
+<div id="pano"></div>
+
+<style>
+    body {
+        margin: 0;
+    }
+
+    #pano {
+        background-color: black;
+        width:100%;
+        height: 100%;
+    }
+</style>
+
+<script src="~/lib/openseadragon/openseadragon.min.js"></script>
+<script>
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    };
+
+    OpenSeadragon({
+        id: "pano",
+        prefixUrl: "@Url.Content("~")/lib/openseadragon/images/",
+        tileSources: "panoramas/" + getUrlParameter("id") + ".xml",
+        animationTime: .1
+    });
+</script>

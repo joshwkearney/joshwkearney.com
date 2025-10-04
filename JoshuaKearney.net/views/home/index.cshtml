@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+<h1>Welcome to Joshua&#8203;Kearney.net</h1>
+<hr />
+<div class="post-holder"></div>
+
+@section foot {
+    <script>
+        $.ajax({
+            type: "POST",
+            url: "/posts/getposts/15",
+            success: function (data) {
+                $(".post-holder").animateHtml(data, 0);
+            },
+        });
+    </script>
+}

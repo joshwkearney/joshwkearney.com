@@ -1,0 +1,12 @@
+﻿@page
+@{
+    ViewData["Title"] = "JoshuaKearney.net - " + Request.Query["color"];
+}
+
+<style>
+    html {
+        background-color: @Request.Query["color"];
+    }
+</style>
+
+<html><body></body></html>

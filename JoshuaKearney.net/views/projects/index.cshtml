@@ -1,0 +1,79 @@
+﻿@model JoshuaKearney.Website.Models.Projects.IndexModel
+
+@{
+    ViewBag.Title = "Projects";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+@section head {
+    <link href="~/common/css/owl-carousel/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/common/css/owl-carousel/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/common/css/projects.min.css" rel="stylesheet" />    
+}
+
+<h1>Projects</h1>
+<hr />
+
+@*<h2>Programming</h2>
+<div class="owl-carousel">*@
+@{
+    foreach (var category in Model.Projects.Select(x => x.Category).Distinct()) {
+        <h2>@category</h2>
+        <div class="owl-carousel">
+
+            @{
+                foreach (var project in Model.Projects.Where(x => x.Category == category)) {
+                    <a href="@project.Link" class="project-item">
+                        <div class="project-item-root">
+                        <div>
+                            <div></div>
+                            <h5>@Html.Raw(project.Name)</h5>
+                        </div>
+                        <p>@Html.Raw(project.Description)</div>
+                    </a>
+                }
+            }
+
+        </div>
+
+        <hr style="margin-top:30px;" />
+    }
+}
+@*</div>
+<hr style="margin-top:30px;" />*@
+
+@section foot {
+    <script src="~/common/js/owl.carousel.es5.min.js"></script>
+    <script src="~/common/js/jquery.mousewheel.es5.min.js"></script>
+    <script>
+        $(".owl-carousel").each(function () {
+            var owl = $(this);
+
+            owl.owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: true,
+                autoWidth: false
+            });
+
+            $(".owl-next").removeClass("owl-next").addClass("button");
+            $(".owl-prev").removeClass("owl-prev").addClass("button").css("margin-right", ".4rem");
+
+            owl.on('mousewheel', '.owl-stage', function (e) {
+                if (e.deltaY < 0) {
+                    owl.trigger('next.owl');
+                } else {
+                    owl.trigger('prev.owl');
+                }
+                e.preventDefault();
+            });
+
+            $('.project-item').bind('contextmenu', function (e) {
+                return false;
+            });
+        });
+
+        $(".owl-item").css("width", "auto");
+        $(".owl-stage").css("width", "90rem");
+    </script>
+}

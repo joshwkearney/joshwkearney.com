@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "Links";
+    Layout = "/views/shared/layout.cshtml";
+}
+
+@section head {
+    <style>
+        .links-holder a {
+            margin-bottom: 4px;
+        }
+    </style>    
+}
+
+<div class="links-holder"></div>
+
+@section foot {
+    <script>
+        $.ajax({
+            type: "POST",
+            url: "/markdown/render-file/",
+            data: {
+                "file": "/data/links/links.md"
+            },
+            success: function (data) {
+                $(".links-holder").animateHtml(data, 0);
+            },
+        });
+    </script>
+}

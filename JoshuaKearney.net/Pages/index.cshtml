@@ -1,0 +1,51 @@
+﻿@page
+@{
+    ViewData["Title"] = "JoshuaKearney.net - Home";
+    Layout = "~/Pages/layout.cshtml";
+}
+
+<br />
+<div class="row">
+    <div class="twelve columns">
+        <h1>Joshua&#8203;Kearney.net</h1>
+
+        <p>
+            This site is still under construction, but in the mean time enjoy these
+            super high-resolution panoramas!            
+            <br />
+
+            Be sure to click on the thumbnails to open a high-quality, zoomable version.
+        </p>
+        <hr />
+
+        <h5>The Grand Canyon</h5>
+        <a href="panorama?id=grand_canyon">
+            <img src="~/panoramas/grand_canyon_thumbnail.png" class="u-max-full-width" />
+        </a>
+    </div>
+</div>
+
+@section tail {
+    <style>
+        .center {
+            max-width: 50%;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .pano {
+            background-color: black;
+            height: 20rem;
+        }
+    </style>
+
+    <script src="~/lib/openseadragon/openseadragon.min.js"></script>
+    <script>
+        OpenSeadragon({
+            id: "pano_grand_canyon",
+            prefixUrl: "lib/openseadragon/images/",
+            tileSources: "panoramas/grand_canyon.xml",
+            animationTime: .1
+        });
+    </script>
+}

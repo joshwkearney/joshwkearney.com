@@ -1,0 +1,22 @@
+﻿@model JoshuaKearney.Website.Models.Model<string>
+
+@{
+    ViewBag.Title = "Markdown Page";
+}
+
+<div class="markdown-holder"></div>
+
+@section foot {
+    <script>
+        $.ajax({
+            type: "POST",
+            url: "/markdown/render-file",
+            data: {
+                "file": "@this.Model.Data"
+            },
+            success: function (data) {
+                $(".markdown-holder").animateHtml(data, 0);
+            },
+        });
+    </script>
+}

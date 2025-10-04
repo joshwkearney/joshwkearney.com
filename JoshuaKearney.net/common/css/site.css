@@ -1,0 +1,93 @@
+﻿/* Set up fonts and the background gradient */
+html {
+  color: #262626;
+}
+/* Set the scroll bar to be always visible */
+body {
+  overflow-y: scroll;
+}
+/* No text can be selected */
+* {
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+}
+/* Don't show the I-Beam on text items */
+div,
+p,
+span,
+u,
+i,
+b {
+  cursor: default;
+}
+/* Set up the center content. This is where all page content sits */
+.content {
+  max-width: 90rem;
+  margin-right: auto;
+  margin-left: auto;
+  background-color: white;
+  padding: 1.5rem;
+}
+/* Set up the top header of the page */
+#header {
+  background-color: #262626;
+  color: white;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+#header .center {
+  max-width: 90rem;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: -4px;
+}
+#header a {
+  display: inline-block;
+  height: 6rem;
+  line-height: 6rem;
+  padding: 0 15px 0 15px;
+  transition: .3s;
+  color: white;
+  text-decoration: none;
+  font-size: 1.35rem;
+  margin-right: 0;
+  margin-left: 0;
+}
+#header a:hover {
+  background-color: #0074D9;
+}
+#header a span {
+  cursor: pointer;
+}
+#header .ribbon {
+  height: 4px;
+  background-color: #6f6f6f;
+}
+.post-holder h1 a,
+.post-holder h2 a {
+  color: black;
+}
+a:not(.menu-item) {
+  text-decoration: none;
+  transition: all .1s;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0;
+}
+a:not(.menu-item):hover {
+  border-color: #262626;
+}
+.collage {
+  /* define how much padding you want in between your images */
+  padding: 10px;
+}
+.collage img {
+  /* ensures padding at the bottom of the image is correct */
+  vertical-align: bottom;
+  /* hide the images until the plugin has run. the plugin will reveal the images*/
+  opacity: 0;
+  cursor: pointer;
+}
+img {
+  max-width: 100%;
+}

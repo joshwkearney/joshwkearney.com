@@ -1,0 +1,94 @@
+﻿[
+  {
+    "outputFile": "common/css/owl-carousel/owl.theme.default.css",
+    "inputFile": "common/css/owl-carousel/owl.theme.default.less"
+  },
+  {
+    "outputFile": "common/css/owl-carousel/owl.carousel.css",
+    "inputFile": "common/css/owl-carousel/owl.carousel.less"
+  },
+  {
+    "outputFile": "common/css/colors.css",
+    "inputFile": "common/css/colors.less"
+  },
+  {
+    "outputFile": "common/css/normalize.css",
+    "inputFile": "common/css/normalize.less"
+  },
+  {
+    "outputFile": "common/css/projects.css",
+    "inputFile": "common/css/projects.less"
+  },
+  {
+    "outputFile": "common/css/site.css",
+    "inputFile": "common/css/site.less"
+  },
+  {
+    "outputFile": "common/css/skeleton.css",
+    "inputFile": "common/css/skeleton.less"
+  },
+  {
+    "outputFile": "common/css/photoswipe/default-skin.css",
+    "inputFile": "common/css/photoswipe/default-skin.less"
+  },
+  {
+    "outputFile": "common/css/photoswipe/photoswipe.css",
+    "inputFile": "common/css/photoswipe/photoswipe.less"
+  },
+  {
+    "outputFile": "common/js/cookies.es5.js",
+    "inputFile": "common/js/cookies.js"
+  },
+  {
+    "outputFile": "common/js/jquery.collageplus.captions.es5.js",
+    "inputFile": "common/js/jquery.collageplus.captions.js"
+  },
+  {
+    "outputFile": "common/js/jquery.animate-val.es5.js",
+    "inputFile": "common/js/jquery.animate-val.js"
+  },
+  {
+    "outputFile": "common/js/jquery.collageplus.es5.js",
+    "inputFile": "common/js/jquery.collageplus.js"
+  },
+  {
+    "outputFile": "common/js/page-setup.es5.js",
+    "inputFile": "common/js/page-setup.js"
+  },
+  {
+    "outputFile": "common/js/owl.carousel.es5.js",
+    "inputFile": "common/js/owl.carousel.js"
+  },
+  {
+    "outputFile": "common/js/jquery.watermark.es5.js",
+    "inputFile": "common/js/jquery.watermark.js"
+  },
+  {
+    "outputFile": "common/js/jquery.remove-whitespace.es5.js",
+    "inputFile": "common/js/jquery.remove-whitespace.js"
+  },
+  {
+    "outputFile": "common/js/jquery.placeholder.es5.js",
+    "inputFile": "common/js/jquery.placeholder.js"
+  },
+  {
+    "outputFile": "common/js/jquery.mousewheel.es5.js",
+    "inputFile": "common/js/jquery.mousewheel.js"
+  },
+  {
+    "outputFile": "common/js/jquery.es5.js",
+    "inputFile": "common/js/jquery.js"
+  },
+  {
+    "outputFile": "common/js/jquery.elastic.es5.js",
+    "inputFile": "common/js/jquery.elastic.js"
+  },
+  {
+    "outputFile": "common/js/photoswipe/photoswipe.es5.js",
+    "inputFile": "common/js/photoswipe/photoswipe.js"
+  },
+  {
+    "outputFile": "common/js/photoswipe/photoswipe-ui-default.es5.js",
+    "inputFile": "common/js/photoswipe/photoswipe-ui-default.js"
+  }
+]
