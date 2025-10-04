@@ -19,14 +19,3 @@ bld/
 *.suo
 *.userprefs
 .vs/
-
-# Large panorama files (exceed GitHub's 100MB limit)
-# Note: These files contain the actual panorama content but are too large for GitHub
-# Consider using Git LFS or hosting these files separately
-wwwroot/panoramas/*.7z
-wwwroot/panoramas/*_files/
-wwwroot/panoramas/*_thumbnail.jpg
-wwwroot/panoramas/*.xml
-
-# Publish directories
-publish/
